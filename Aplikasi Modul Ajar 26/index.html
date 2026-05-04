@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrasi KKM - Magelang</title>
+    <style>
+        :root {
+            --navy: #001f3f;
+            --gold: #FFD700;
+            --light-blue: #0074D9;
+            --white: #ffffff;
+            --bg-gray: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--bg-gray);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* --- Main Layout --- */
+        .wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        /* Sidebar Left */
+        nav {
+            width: 280px;
+            background-color: var(--navy);
+            color: var(--white);
+            padding-top: 20px;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            padding: 15px 25px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        nav ul li:hover, nav ul li.active {
+            background-color: var(--light-blue);
+            color: var(--gold);
+            padding-left: 35px;
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--white);
+        }
+
+        .content-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Sidebar Right */
+        .sidebar-right {
+            width: 250px;
+            padding: 20px;
+            background-color: #fff;
+            border-left: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .timer-box {
+            background: var(--navy);
+            color: var(--white);
+            padding: 20px 10px;
+            border-radius: 12px;
+            border: 2px solid var(--gold);
+        }
+
+        #countdown {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--gold);
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* --- Components --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card img {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 2px solid var(--navy);
+            object-fit: cover;
+        }
+
+        .btn-drive {
+            display: block;
+            background: var(--navy);
+            color: var(--gold);
+            padding: 12px;
+            margin: 8px 0;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-drive:hover {
+            background: var(--light-blue);
+            color: white;
+        }
+
+        .list-penyusun {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 5px solid var(--navy);
+            margin-bottom: 20px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            border-top: 4px solid var(--gold);
+        }
+
+        .prayer-times {
+            margin-top: 10px;
+            color: var(--gold);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-logo">
+        <img src="images/logo-kkm.png" alt="Logo KKM">
+        <h2 style="margin: 0;">KK MI/SD MAGELANG</h2>
+    </div>
+    <div class="header-logo">
+        <h3 style="margin: 0; color: var(--gold);">MODUL AJAR 2026</h3>
+        <img src="images/logo-modul.png" alt="Logo Modul">
+    </div>
+</header>
+
+<div class="wrapper">
+    <nav>
+        <ul id="menuList">
+            <li class="active" onclick="showTab('koor', this)">1. Daftar Koordinator</li>
+            <li onclick="showTab('penyusun', this)">2. Daftar Penyusun</li>
+            <li onclick="showTab('cp', this)">3. Kumpulan CP</li>
+            <li onclick="showTab('k1', this)">4. Modul Kelas 1</li>
+            <li onclick="showTab('k2', this)">5. Modul Kelas 2</li>
+            <li onclick="showTab('k3', this)">6. Modul Kelas 3</li>
+            <li onclick="showTab('k4', this)">7. Modul Kelas 4</li>
+            <li onclick="showTab('k5', this)">8. Modul Kelas 5</li>
+            <li onclick="showTab('k6', this)">9. Modul Kelas 6</li>
+            <li onclick="showTab('admin', this)">10. Administrasi</li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Daftar Koordinator -->
+        <section id="koor" class="content-section active">
+            <h1>Daftar Koordinator Kelas</h1>
+            <div class="card-grid">
+                <div class="card"><img src="images/k1.jpg" alt="Foto"><h4>Kelas 1</h4><p>Nur Chalim</p></div>
+                <div class="card"><img src="images/k2.jpg" alt="Foto"><h4>Kelas 2</h4><p>Muhsoni</p></div>
+                <div class="card"><img src="images/k3.jpg" alt="Foto"><h4>Kelas 3</h4><p>Indra Setiawan</p></div>
+                <div class="card"><img src="images/k4.jpg" alt="Foto"><h4>Kelas 4</h4><p>Ahmad Abdul Wahid</p></div>
+                <div class="card"><img src="images/k5.jpg" alt="Foto"><h4>Kelas 5</h4><p>Fitri Haryanti</p></div>
+                <div class="card"><img src="images/k6.jpg" alt="Foto"><h4>Kelas 6</h4><p>Indra Setiawan</p></div>
+            </div>
+        </section>
+
+        <!-- Daftar Penyusun -->
+        <section id="penyusun" class="content-section">
+            <h1>Daftar Penyusun Modul</h1>
+            <div class="list-penyusun">
+                <strong>Kelas 1:</strong> Nina Septi Riskhiana, S.Pd.I; Siti Muhimatus Solikhah, S.Pd.I.; Rinta Zunita, S.Pd.I; Ari Winasti, S.Pd; Niken Dwi Ermawati
+            </div>
+            <div class="list-penyusun">
+                <strong>Kelas 2:</strong> Ana Dewi Wijati, S.Pd.I; Siti Nurul Asfiyah, S.Pd.I; Nanang Budiono, S.Pd; Ulfa Dewi Alfiana, S.Pd.I; Eka Oktaviani, S.Pd
+            </div>
+            <div class="list-penyusun">
+                <strong>Kelas 3:</strong> <br>
+    <a href="https://wa.me/6285292322980" class="wa-link" target="_blank">Nurrahmawati, S.Pd.I</a>; 
+    <a href="https://wa.me/6281229760530" class="wa-link" target="_blank">Ervin Oktavia, SH</a>; 
+    <a href="https://wa.me/6285879609968" class="wa-link" target="_blank">Istiqomah, S.Pd.I</a>; 
+    <a href="https://wa.me/62882003612104" class="wa-link" target="_blank">Atin Sumirah, S.Pd.I</a>; 
+    <a href="https://wa.me/6285602000257" class="wa-link" target="_blank">Inaenah, S.Pd.I</a>; 
+    <a href="https://wa.me/6285729731310" class="wa-link" target="_blank">Nur Endah Kusumaningrum, S.Pd, M.MPd.</a>
+</div>
+            <div class="list-penyusun">
+                <strong>Kelas 4:</strong> Chairil Afifah, S.Pd.I; Achmadullah, S.Pd.I; Muhammad Reza Ichsanto; Resiyah, S.Pd.I; Siti Mufidah, S.Pd.I; Siti Soimah, S.Pd
+            </div>
+            <div class="list-penyusun">
+                <strong>Kelas 5:</strong> Rini Samsiasih, S.Pd; Darojah Arga Fatmawati, S.Pd.I, M.Pd; Isti Korniawati, S.Sos.I; Mudjiyanti, S.Pd; Miftakhurrohman, S.Pd
+            </div>
+            <div class="list-penyusun">
+             <strong>Kelas 6:</strong> <br>
+    <a href="https://wa.me/6285290533287" class="wa-link" target="_blank">Mega Aulia Usna</a>; 
+    <a href="https://wa.me/6281328046065" class="wa-link" target="_blank">Ari Suhardini, S.Pd.</a>; 
+    <a href="https://wa.me/6283126395084" class="wa-link" target="_blank">Natijatul Fitri, S.Pd.I</a>; 
+    <a href="https://wa.me/6287745481816" class="wa-link" target="_blank">Siti Hendun Fauziah, S.Pd.</a>; 
+    <a href="https://wa.me/6285870868148" class="wa-link" target="_blank">Erna</a>; 
+    <a href="https://wa.me/6281327675591" class="wa-link" target="_blank">Endah Dwi Susanti, S.Pd.I</a>
+            </div>
+        </section>
+
+        <!-- CP -->
+        <section id="cp" class="content-section">
+            <h1>Kumpulan CP</h1>
+            <a href="https://drive.google.com/drive/folders/1mz0rV1U2qpsRtDgRwziinyXRbDlfY-Zf?usp=sharing" target="_blank" class="btn-drive">Download Kumpulan CP</a>
+        </section>
+
+        <!-- Modul Kelas 1-6 -->
+        <section id="k1" class="content-section">
+            <h1>Modul Kelas 1 - Unggah File</h1>
+            <a href="https://drive.google.com/drive/folders/1sGOh2njWIQHldfCn6_yEb4yMLTt5UleB?usp=drive_link" target="_blank" class="btn-drive">Bahasa Indonesia</a>
+            <a href="https://drive.google.com/drive/folders/1JRKSrOP2ADmWhVZrGzuSXwtRpf-gQkNe?usp=drive_link" target="_blank" class="btn-drive">Matematika</a>
+            <a href="https://drive.google.com/drive/folders/1UQhTrkLVBXL4X2KKS3_4qWT8cdyYBvLO?usp=drive_link" target="_blank" class="btn-drive">Pendidikan Pancasila</a>
+            <a href="https://drive.google.com/drive/folders/1ktxT2b_b9tkcOZ8P37TEzBQLgY7pURLd?usp=drive_link" target="_blank" class="btn-drive">Bahasa Jawa</a>
+            <a href="https://drive.google.com/drive/folders/17WRPvGbs4hOEZ4xkvbdl2JzAgHdlC166?usp=drive_link" target="_blank" class="btn-drive">Bahasa Inggris</a>
+        </section>
+
+        <section id="k2" class="content-section">
+            <h1>Modul Kelas 2 - Unggah File</h1>
+            <a href="https://drive.google.com/drive/folders/1XrEPl24Sprf9_4lgcjczdZxrJLMPztr-?usp=drive_link" target="_blank" class="btn-drive">Bahasa Indonesia</a>
+            <a href="https://drive.google.com/drive/folders/1Aej4PfKE7bcS8hoSPPxJ9J5WksXWaJBZ?usp=drive_link" target="_blank" class="btn-drive">Matematika</a>
+            <a href="https://drive.google.com/drive/folders/1x1i_ZjVToDF5mpppRoWjyckRyvw5lLXv?usp=drive_link" target="_blank" class="btn-drive">Pendidikan Pancasila</a>
+            <a href="https://drive.google.com/drive/folders/1iBxBrOLXfUNxv9CIt8m-G_E0RQU9O4sL?usp=drive_link" target="_blank" class="btn-drive">Bahasa Jawa</a>
+            <a href="https://drive.google.com/drive/folders/1Hig46944KoFNZqO-1-Mg3X6v9V8Bpl9o?usp=drive_link" target="_blank" class="btn-drive">Bahasa Inggris</a>
+        </section>
+
+        <section id="k3" class="content-section">
+            <h1>Modul Kelas 3 - Unggah File</h1>
+            <a href="https://drive.google.com/drive/folders/1PMRF-qi2U_kiaJA6yOaYCBIjPDbZNPH9?usp=drive_link" target="_blank" class="btn-drive">Bahasa Indonesia</a>
+            <a href="https://drive.google.com/drive/folders/1tN_724IZP_BEC_A55-jLm8VMmVYqw4Pq?usp=drive_link" target="_blank" class="btn-drive">Matematika</a>
+            <a href="https://drive.google.com/drive/folders/1nK2eShJNIVwyGMfkdAYAcmch-PBi4hCm?usp=drive_link" target="_blank" class="btn-drive">Pendidikan Pancasila</a>
+            <a href="https://drive.google.com/drive/folders/1p1Dy1hYnsj99b0izeXmsxMGJ8kA_ev5D?usp=drive_link" target="_blank" class="btn-drive">IPAS</a>
+            <a href="https://drive.google.com/drive/folders/1hvtAfN5WcZwz1jF6MMabTYGyOUC-Frlw?usp=drive_link" target="_blank" class="btn-drive">Bahasa Jawa</a>
+            <a href="https://drive.google.com/drive/folders/1tr-7s35rfp3K_elk9f4aGMrBsQwstewe?usp=drive_link" target="_blank" class="btn-drive">Bahasa Inggris</a>
+        </section>
+
+        <section id="k4" class="content-section">
+            <h1>Modul Kelas 4 - Unggah File</h1>
+            <a href="https://drive.google.com/drive/folders/1vY_LorASsiLYRxSeEreXDN5pSuKZBUhN?usp=drive_link" target="_blank" class="btn-drive">Bahasa Indonesia</a>
+            <a href="https://drive.google.com/drive/folders/1otX40x91T0LSwv8399bURO1GIexe0zir?usp=drive_link" target="_blank" class="btn-drive">Matematika</a>
+            <a href="https://drive.google.com/drive/folders/15Ku4bvn3EyMJ_DuSBF-CVGYy1uys-fm-?usp=drive_link" target="_blank" class="btn-drive">Pendidikan Pancasila</a>
+            <a href="https://drive.google.com/drive/folders/1Pj9xf306rtGw6LIL5ntHsQh31Z83QkCY?usp=drive_link" target="_blank" class="btn-drive">IPAS</a>
+            <a href="https://drive.google.com/drive/folders/1CgnNUqIW9Df8kmAqNs8vrX_-etS7zHTP?usp=drive_link" target="_blank" class="btn-drive">Bahasa Jawa</a>
+            <a href="https://drive.google.com/drive/folders/1HXkw3zNs3a7XkDTVQXBREJz-dwpSbmXX?usp=drive_link" target="_blank" class="btn-drive">Bahasa Inggris</a>
+        </section>
+
+        <section id="k5" class="content-section">
+            <h1>Modul Kelas 5 - Unggah File</h1>
+            <a href="https://drive.google.com/drive/folders/1oCR_41C8cBIv60Ta4I3UAVwNOZu6-ajy?usp=drive_link" target="_blank" class="btn-drive">Bahasa Indonesia</a>
+            <a href="https://drive.google.com/drive/folders/1IWpStzLnuzpgFbCQnzhxM7L1AImumEvr?usp=drive_link" target="_blank" class="btn-drive">Matematika</a>
+            <a href="https://drive.google.com/drive/folders/1YZalvVgVd9kuZxa8vVCoJfJRmp2km94o?usp=drive_link" target="_blank" class="btn-drive">Pendidikan Pancasila</a>
+            <a href="https://drive.google.com/drive/folders/1TZD9VHlvxAA5pj2oOUKAl0DPc4JdIxqv?usp=drive_link" target="_blank" class="btn-drive">IPAS</a>
+            <a href="https://drive.google.com/drive/folders/1fTLDySva4W9LGWEVTF7v36TRQU4goPu9?usp=drive_link" target="_blank" class="btn-drive">Bahasa Jawa</a>
+            <a href="https://drive.google.com/drive/folders/1vVY_eXFzIbz_OeB1bOyKQGBgvzKhiE9A?usp=drive_link" target="_blank" class="btn-drive">Bahasa Inggris</a>
+        </section>
+
+        <section id="k6" class="content-section">
+            <h1>Modul Kelas 6 - Unggah File</h1>
+            <a href="https://drive.google.com/drive/folders/1kw9QYYQRjpB90NnoyIGfHmC2GoupLwe1?usp=drive_link" target="_blank" class="btn-drive">Bahasa Indonesia</a>
+            <a href="https://drive.google.com/drive/folders/1Bqc-pP3F0ySfiElII7HBIJARmh4vmdIx?usp=drive_link" target="_blank" class="btn-drive">Matematika</a>
+            <a href="https://drive.google.com/drive/folders/18kulfxI31EZ_8rZ_oz91kG7v8FQ0Q17a?usp=drive_link" target="_blank" class="btn-drive">Pendidikan Pancasila</a>
+            <a href="https://drive.google.com/drive/folders/1vzPA3FnPnEgIjdS57k1Cac2IQ96_MMC0?usp=drive_link" target="_blank" class="btn-drive">IPAS</a>
+            <a href="https://drive.google.com/drive/folders/1l7VRLiQNZMHIiW9R0CbWAHI1ZOzO46D6?usp=drive_link" target="_blank" class="btn-drive">Bahasa Jawa</a>
+            <a href="https://drive.google.com/drive/folders/1P0zZgtJoSfKdyw3hyt9IsfuDe1Xe2uCU?usp=drive_link" target="_blank" class="btn-drive">Bahasa Inggris</a>
+        </section>
+
+        <section id="admin" class="content-section">
+            <h1>Administrasi</h1>
+            <a href="#" class="btn-drive">Daftar Hadir</a>
+            <a href="#" class="btn-drive">Sertifikat</a>
+            <a href="#" class="btn-drive">Dokumentasi Lain</a>
+        </section>
+    </main>
+
+    <aside class="sidebar-right">
+        <div class="timer-box">
+            Batas Pengumpulan:
+            <br><strong>31 Mei 2026</strong>
+            <span id="countdown">00d 00h 00m 00s</span>
+        </div>
+    </aside>
+</div>
+
+<footer>
+    <div>Copyright &copy; 2026 <strong>Indra Setiawan</strong></div>
+    <div class="prayer-times">
+        Jadwal Sholat Magelang: Subuh 04:22 | Dzuhur 11:38 | Ashar 14:58 | Maghrib 17:33 | Isya 18:44
+    </div>
+</footer>
+
+<script>
+    // Navigasi Menu
+    function showTab(id, el) {
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('nav li').forEach(l => l.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        el.classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    // Countdown Timer
+    const deadline = new Date("May 31, 2026 23:59:59").getTime();
+    setInterval(function() {
+        const now = new Date().getTime();
+        const diff = deadline - now;
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((diff % (1000 * 60)) / 1000);
+        document.getElementById("countdown").innerHTML = d + "d " + h + "h " + m + "m " + s + "s ";
+    }, 1000);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+.wa-link {
+    color: #001f3f; /* Warna Biru Dongker */
+    text-decoration: none;
+    font-weight: 500;
+    padding: 2px 5px;
+    border-radius: 4px;
+    transition: 0.3s;
+    display: inline-block;
+    border-bottom: 1px dashed #25D366;
+}
+
+.wa-link:hover {
+    background-color: #25D366; /* Warna Hijau WhatsApp */
+    color: white;
+    border-bottom: 1px solid #25D366;
+}
+
+.list-penyusun {
+    line-height: 1.8; /* Memberi jarak antar baris agar mudah diklik */
+}
